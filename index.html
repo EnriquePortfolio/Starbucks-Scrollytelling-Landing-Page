@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0906" />
+  <title>STARBUCKS — The art of the perfect cup</title>
+  <meta name="description" content="A cinematic scroll-driven story. Control the pour with your scroll and discover the ritual behind every cup." />
+
+  <!-- Social -->
+  <meta property="og:title" content="STARBUCKS — The art of the perfect cup" />
+  <meta property="og:description" content="Scroll to pour. A cinematic coffee story you control." />
+  <meta property="og:image" content="assets/poster-mid.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: minimalist variable type. Roboto Flex (wght + wdth axes) powers
+       both the clean display headings and the interactive TextPressure hero;
+       Inter for UI/body. Strong system-font fallbacks keep it safe if blocked. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Inter:wght@400;500;600&display=swap" />
+
+  <link rel="preload" as="video" href="assets/ritual.mp4" type="video/mp4" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <a class="skip-link" href="#story-text">Skip to story</a>
+
+  <!-- ───────────────────────── Preloader ───────────────────────── -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">STARBUCKS</div>
+      <div class="preloader__bar"><span id="preloader-fill"></span></div>
+      <div class="preloader__pct"><span id="preloader-pct">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- Fixed top scrub progress bar -->
+  <div class="topbar" aria-hidden="true"><span id="topbar-fill"></span></div>
+
+  <!-- Corner brand -->
+  <div class="brand" aria-hidden="true">
+    <span class="brand__mark">STARBUCKS</span>
+    <span class="brand__est">Est. Slow Coffee</span>
+  </div>
+
+  <main>
+    <!-- ══════════════ SCROLL-SCRUBBED STAGE ══════════════ -->
+    <section class="scrolly" id="scrolly" aria-label="Cinematic coffee story">
+      <div class="stage">
+        <div class="stage__media">
+          <video
+            id="video"
+            class="stage__video"
+            src="assets/ritual.mp4"
+            poster="assets/poster.jpg"
+            preload="auto"
+            muted
+            playsinline
+            webkit-playsinline
+            disablepictureinpicture
+            aria-hidden="true"></video>
+          <div class="stage__grade"></div>
+          <div class="stage__vignette"></div>
+          <div class="stage__grain"></div>
+        </div>
+
+        <!-- Overlaid narrative, precisely synced to scroll/video progress -->
+        <div class="overlays" id="overlays">
+
+          <!-- Hero (progress ~0) -->
+          <header class="hero overlay" data-role="hero">
+            <p class="hero__kicker">Single origin · Slow craft · One cup</p>
+            <div class="hero__pressure" id="pressure" data-text-pressure data-text="STARBUCKS" aria-label="Starbucks">
+              <h1 class="text-pressure">STARBUCKS</h1>
+            </div>
+            <p class="hero__sub">Every cup begins with a ritual. Scroll to pour — you control the story.</p>
+            <div class="scroll-hint" aria-hidden="true">
+              <span>Scroll</span>
+              <span class="scroll-hint__line"><i></i></span>
+            </div>
+          </header>
+
+          <!-- Chapters (each fades within its scroll window) -->
+          <article class="chapter overlay" data-start="0.06" data-end="0.21" data-align="left">
+            <span class="chapter__index">01</span>
+            <h2 class="chapter__title">The Crema</h2>
+            <p class="chapter__body">It starts in close. A velvet swirl of hazelnut crema, still breathing steam — the signature of an extraction pulled just right.</p>
+          </article>
+
+          <article class="chapter overlay" data-start="0.25" data-end="0.43" data-align="right">
+            <span class="chapter__index">02</span>
+            <h2 class="chapter__title">The Reveal</h2>
+            <p class="chapter__body">The frame draws back. Warmth rises from the surface as the cup emerges from the dark — unhurried, deliberate, alive.</p>
+          </article>
+
+          <article class="chapter overlay" data-start="0.47" data-end="0.65" data-align="left">
+            <span class="chapter__index">03</span>
+            <h2 class="chapter__title">The Icon</h2>
+            <p class="chapter__body">A familiar mark surfaces into the light. Recognition — the quiet promise carried in a shape you already trust.</p>
+          </article>
+
+          <article class="chapter overlay" data-start="0.69" data-end="0.85" data-align="right">
+            <span class="chapter__index">04</span>
+            <h2 class="chapter__title">The Cup</h2>
+            <p class="chapter__body">Whole, now. Resting on warm wood beneath a soft key light — a portrait of something ordinary made to feel rare.</p>
+          </article>
+
+          <article class="chapter overlay" data-start="0.88" data-end="1.0" data-align="center">
+            <span class="chapter__index">05</span>
+            <h2 class="chapter__title">The Ritual</h2>
+            <p class="chapter__body">Steam curls, then settles. The story ends where yours begins — with the first, unrepeatable sip.</p>
+          </article>
+        </div>
+
+        <!-- Chapter rail -->
+        <nav class="rail" aria-hidden="true">
+          <ol id="rail-list">
+            <li data-at="0.13"><span class="rail__dot"></span><span class="rail__label">Crema</span></li>
+            <li data-at="0.34"><span class="rail__dot"></span><span class="rail__label">Reveal</span></li>
+            <li data-at="0.56"><span class="rail__dot"></span><span class="rail__label">Icon</span></li>
+            <li data-at="0.77"><span class="rail__dot"></span><span class="rail__label">Cup</span></li>
+            <li data-at="0.95"><span class="rail__dot"></span><span class="rail__label">Ritual</span></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Screen-reader / no-JS narrative anchor -->
+    <div id="story-text" class="visually-hidden">
+      <h2>The story in five chapters</h2>
+      <p>The Crema, The Reveal, The Icon, The Cup, and The Ritual — a slow pull-back from the surface of an espresso to the full, steaming cup.</p>
+    </div>
+
+    <!-- ══════════════ EDITORIAL CONTENT (post-pin) ══════════════ -->
+    <section class="craft" aria-label="How it's made">
+      <div class="wrap">
+        <p class="eyebrow reveal">The craft</p>
+        <h2 class="section-title reveal">Three unhurried steps<br />between the bean and you.</h2>
+        <div class="craft__grid">
+          <article class="craft-card reveal" style="--i:0">
+            <span class="craft-card__num">Origin</span>
+            <h3>Grown high, picked by hand</h3>
+            <p>Single-estate Arabica from volcanic slopes, harvested cherry by cherry at altitude where the cold slows everything down — sugar included.</p>
+          </article>
+          <article class="craft-card reveal" style="--i:1">
+            <span class="craft-card__num">Roast</span>
+            <h3>A slow, patient medium</h3>
+            <p>Roasted long and low to draw caramel and cocoa forward without ever scorching the fruit beneath. Rested, never rushed to the grinder.</p>
+          </article>
+          <article class="craft-card reveal" style="--i:2">
+            <span class="craft-card__num">Crema</span>
+            <h3>Nine bars of pressure</h3>
+            <p>Pulled at nine bars and ninety-two degrees for a velvet hazelnut crema that holds its breath of steam — the moment this film opens on.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote" aria-label="A note on coffee">
+      <div class="wrap">
+        <blockquote class="reveal">
+          <p>“Coffee is a language <em>in itself.</em>”</p>
+          <cite>— Jackie Chan</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="Tasting notes and numbers">
+      <div class="wrap">
+        <div class="notes__head reveal">
+          <p class="eyebrow">In the cup</p>
+          <h2 class="section-title">Tasting notes</h2>
+          <ul class="notes__tags">
+            <li>Caramel</li><li>Toasted Hazelnut</li><li>Dark Cocoa</li><li>Warm Spice</li>
+          </ul>
+        </div>
+        <div class="stats" id="stats">
+          <div class="stat reveal"><span class="stat__num" data-to="9" data-suffix="">0</span><span class="stat__label">bars of pressure</span></div>
+          <div class="stat reveal"><span class="stat__num" data-to="92" data-suffix="°">0</span><span class="stat__label">degrees celsius</span></div>
+          <div class="stat reveal"><span class="stat__num" data-to="25" data-suffix="s">0</span><span class="stat__label">second extraction</span></div>
+          <div class="stat reveal"><span class="stat__num" data-to="1" data-suffix="">0</span><span class="stat__label">unrepeatable sip</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CALL TO ACTION ══════════════ -->
+    <section class="cta" aria-label="Begin">
+      <div class="cta__bg" style="background-image:url('assets/poster-end.jpg')"></div>
+      <div class="cta__scrim"></div>
+      <div class="wrap cta__inner">
+        <h2 class="cta__title reveal">Begin your<br /><em>ritual</em></h2>
+        <p class="cta__sub reveal">The next cup is always the one that matters. Make it deliberate.</p>
+        <div class="cta__actions reveal">
+          <a class="btn btn--primary" href="#top" data-scroll-top>Replay the story</a>
+          <a class="btn btn--ghost" href="#story-text">Read the chapters</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="footer__mark">STARBUCKS</span>
+      <p class="footer__note">A cinematic scrollytelling study · Scroll-scrubbed all-intra video</p>
+      <p class="footer__credit">Crafted with care · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <span id="top"></span>
+  <script src="text-pressure.js?v=2"></script>
+  <script src="main.js?v=3"></script>
+</body>
+</html>
